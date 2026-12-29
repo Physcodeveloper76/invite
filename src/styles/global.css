@@ -1848,15 +1848,8 @@ section[id] {
 .venue-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.2rem;
-  margin-top: 2.6rem;
-  align-items: stretch;
-}
-
-@media (min-width: 880px) {
-  .venue-grid {
-    grid-template-columns: 1.05fr 0.95fr;
-  }
+  max-width: 680px;
+  margin: 2.6rem auto 0;
 }
 
 .venue-card {

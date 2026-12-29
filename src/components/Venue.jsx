@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, ExternalLink, MapPin, Navigation } from 'lucide-react';
-import { EVENTS, ILLUSTRATIONS, WEDDING_INFO } from '../data/weddingData';
-import { CornerFiligree, GoldDivider, MonogramCrest } from './Ornaments';
+import { EVENTS, WEDDING_INFO } from '../data/weddingData';
+import { CornerFiligree, GoldDivider } from './Ornaments';
 
 export default function Venue() {
   return (
@@ -125,87 +125,6 @@ export default function Venue() {
                 <ExternalLink size={14} />
                 Open in Google Maps
               </a>
-            </div>
-          </motion.div>
-
-          {/* Editorial Location Presentation */}
-          <motion.div
-            className="venue-map-visual"
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, delay: 0.1 }}
-          >
-            <img
-              src={ILLUSTRATIONS.heroElephantCorner}
-              alt=""
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                width: '145px',
-                opacity: 0.28,
-                mixBlendMode: 'multiply',
-                pointerEvents: 'none',
-              }}
-              loading="lazy"
-            />
-            <img
-              src={ILLUSTRATIONS.heroFloralCorner}
-              alt=""
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                right: 0,
-                width: '130px',
-                opacity: 0.28,
-                mixBlendMode: 'multiply',
-                pointerEvents: 'none',
-              }}
-              loading="lazy"
-            />
-
-            <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.8rem' }}>
-              <div className="crest-halo">
-                <MonogramCrest size={124} />
-              </div>
-              <GoldDivider width={140} />
-              <p
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '1.35rem',
-                  fontWeight: 600,
-                  color: 'var(--brown)',
-                }}
-              >
-                {WEDDING_INFO.venue.name}
-              </p>
-              <p
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '1.08rem',
-                  fontStyle: 'italic',
-                  color: 'var(--brown-soft)',
-                  maxWidth: '28ch',
-                }}
-              >
-                {WEDDING_INFO.venue.addressLine}, Maharashtra, India
-              </p>
-              <p
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.68rem',
-                  letterSpacing: '0.14em',
-                  color: 'var(--brown-soft)',
-                  maxWidth: '34ch',
-                  opacity: 0.85,
-                  marginTop: '0.4rem',
-                }}
-              >
-                Tap “Get Directions” to open turn-by-turn navigation in Google Maps using the verified venue address.
-              </p>
             </div>
           </motion.div>
         </div>

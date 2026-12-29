@@ -80,19 +80,6 @@ export default function Countdown() {
             </motion.div>
           ))}
         </div>
-
-        <p
-          style={{
-            fontFamily: 'var(--font-sans)',
-            fontSize: '0.68rem',
-            letterSpacing: '0.12em',
-            color: 'var(--brown-soft)',
-            marginTop: '1.2rem',
-            opacity: 0.8,
-          }}
-        >
-          Countdown set to wedding morning (11 Feb 2027, IST) · Exact ceremony time to be shared by the families
-        </p>
       </div>
     </section>
   );
