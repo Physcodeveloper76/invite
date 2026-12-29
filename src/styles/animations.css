@@ -1,0 +1,350 @@
+/* Floating petals & ambient sparkles */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(28px, 48vh, 0) rotate(170deg);
+  }
+  88% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-22px, 108vh, 0) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petalSwayAlt {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(40deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate3d(-32px, 52vh, 0) rotate(220deg);
+  }
+  90% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(18px, 106vh, 0) rotate(390deg);
+    opacity: 0;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes shootingSparkle {
+  0% {
+    transform: translate3d(-8vw, -2vh, 0) rotate(18deg) scaleX(0.2);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  26% {
+    transform: translate3d(42vw, 18vh, 0) rotate(18deg) scaleX(1.2);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(42vw, 18vh, 0) rotate(18deg) scaleX(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes equalizerPulse {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes lotusBreathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes lotusBreatheRight {
+  0%, 100% {
+    transform: scaleX(-1) scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(-1) scale(1.06) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes glowHalo {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes chandelierSway {
+  0%, 100% {
+    transform: translateY(0) rotate(-0.35deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(0.35deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Gold top scroll-progress thread */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 950;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #9A7420 0%, #DFC072 45%, #F4DF9B 70%, #B89450 100%);
+  box-shadow: 0 0 10px rgba(214, 181, 110, 0.55);
+  pointer-events: none;
+}
+
+/* Soft luminous halo behind crests */
+.crest-halo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crest-halo::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 192, 114, 0.34) 0%, rgba(223, 192, 114, 0.08) 52%, transparent 72%);
+  animation: glowHalo 4.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Luxury button light-glint sweep on hover */
+.btn-luxury,
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-luxury::after,
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -115%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 248, 224, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-luxury:hover::after,
+.btn-gold:hover::after {
+  left: 145%;
+}
+
+/* Ambient floating petals layer */
+.petals-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.petal {
+  position: absolute;
+  top: -5%;
+  width: 12px;
+  height: 16px;
+  border-radius: 75% 0 75% 0;
+  background: linear-gradient(135deg, rgba(243, 193, 206, 0.85), rgba(226, 152, 174, 0.65));
+  animation: petalFall linear infinite;
+  will-change: transform, opacity;
+}
+
+.petal--alt {
+  background: linear-gradient(135deg, rgba(246, 224, 165, 0.84), rgba(217, 168, 86, 0.6));
+  animation-name: petalSwayAlt;
+}
+
+.petal--ivory {
+  background: linear-gradient(135deg, rgba(255, 250, 240, 0.94), rgba(232, 215, 183, 0.72));
+}
+
+.petal--marigold {
+  background: linear-gradient(135deg, rgba(252, 199, 86, 0.9), rgba(226, 134, 42, 0.72));
+  animation-name: petalSwayAlt;
+}
+
+.petal--lotus {
+  background: linear-gradient(135deg, rgba(238, 166, 194, 0.86), rgba(201, 106, 138, 0.66));
+}
+
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #F6E4B0;
+  box-shadow: 0 0 8px rgba(246, 228, 176, 0.75);
+  animation: starTwinkle ease-in-out infinite;
+}
+
+.shooting-star {
+  position: absolute;
+  top: 18%;
+  left: 8%;
+  width: 90px;
+  height: 1.6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #F6E4B0 80%, #FFFFFF 100%);
+  box-shadow: 0 0 8px rgba(246, 228, 176, 0.85);
+  animation: shootingSparkle 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sangeet-chandeliers-banner {
+  animation: chandelierSway 7.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.countdown-unit {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.countdown-unit:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 34px -18px rgba(184, 148, 80, 0.45);
+}
+
+.event-art-arch {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+}
+
+.event-art-arch:hover {
+  transform: translateY(-5px);
+}
+
+.footer-lotus-left {
+  animation: lotusBreathe 6s ease-in-out infinite;
+}
+
+.footer-lotus-right {
+  animation: lotusBreatheRight 6s ease-in-out infinite;
+}
+
+.music-bar--playing:nth-child(1) {
+  animation: equalizerPulse 0.9s ease-in-out infinite;
+}
+.music-bar--playing:nth-child(2) {
+  animation: equalizerPulse 0.7s ease-in-out 0.15s infinite;
+}
+.music-bar--playing:nth-child(3) {
+  animation: equalizerPulse 1.05s ease-in-out 0.3s infinite;
+}
+
+.scroll-chevron {
+  animation: floatGentle 2.4s ease-in-out infinite;
+}
+
+.wedding-crest-float {
+  animation: floatGentle 4.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .petal,
+  .star-dot,
+  .shooting-star,
+  .sangeet-chandeliers-banner,
+  .crest-halo::before,
+  .footer-lotus-left,
+  .footer-lotus-right,
+  .wedding-crest-float,
+  .music-bar--playing,
+  .scroll-chevron {
+    animation: none !important;
+  }
+
+  .btn-luxury::after,
+  .btn-gold::after {
+    display: none;
+  }
+
+  .petals-layer {
+    opacity: 0.35;
+  }
+}
