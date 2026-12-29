@@ -54,10 +54,14 @@ export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
     onStartMusic?.();
     setStage('opening');
 
+    // Act 1: seal breaks (0-0.35s) + flap opens (0.18-0.95s)
+    // Act 2: card slides physically OUT from behind the front pocket (0.72-1.85s)
+    // Act 3: once fully cleared, card floats forward while empty envelope fades (1.95s)
+    // Act 4: dissolve cleanly into live Hero (2.95-3.75s)
     timersRef.current.push(
-      window.setTimeout(() => setStage('blooming'), 1750),
-      window.setTimeout(() => setStage('fading'), 2650),
-      window.setTimeout(() => onOpenComplete?.(), 3450),
+      window.setTimeout(() => setStage('blooming'), 1950),
+      window.setTimeout(() => setStage('fading'), 2950),
+      window.setTimeout(() => onOpenComplete?.(), 3750),
     );
   };
 
