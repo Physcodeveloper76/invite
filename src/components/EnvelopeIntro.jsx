@@ -1,41 +1,47 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
 import { ILLUSTRATIONS, WEDDING_INFO } from '../data/weddingData';
 import { MonogramCrest } from './Ornaments';
 
+/**
+ * Pure CSS 3D-driven envelope opening sequence so clicking "Open Invitation"
+ * ALWAYS animates smoothly (never skipped by OS reduced-motion or transform overrides).
+ * Stages: sealed -> opening (seal breaks, flap hinges, letter rises) -> fading -> done
+ */
 export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
-  const [stage, setStage] = useState('sealed'); // sealed -> opening -> done
-  const shouldReduceMotion = useReducedMotion();
+  const [stage, setStage] = useState('sealed');
+  const timersRef = useRef([]);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
 
   const handleOpen = () => {
     if (stage !== 'sealed') return;
     onStartMusic?.();
-    if (shouldReduceMotion) {
-      setStage('done');
-      onOpenComplete?.();
-      return;
-    }
     setStage('opening');
-    window.setTimeout(() => {
-      onOpenComplete?.();
-    }, 1550);
+
+    // Let wax seal break -> 3D flap open -> letter glide out & pause gently
+    timersRef.current.push(
+      window.setTimeout(() => setStage('fading'), 1950),
+      window.setTimeout(() => onOpenComplete?.(), 2650),
+    );
   };
 
   const handleSkip = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
     onOpenComplete?.();
   };
 
+  const isOpening = stage === 'opening' || stage === 'fading';
+
   return (
-    <motion.div
-      className="envelope-overlay"
+    <div
+      className={`envelope-overlay ${stage === 'fading' ? 'envelope-overlay--fading' : ''}`}
       role="dialog"
       aria-label="Open Aayushi and Asim wedding invitation"
-      initial={{ opacity: 1 }}
-      exit={{
-        opacity: 0,
-        scale: shouldReduceMotion ? 1 : 1.03,
-        transition: { duration: 0.75, ease: [0.4, 0, 0.2, 1] },
-      }}
     >
       <img
         src={ILLUSTRATIONS.heroTopVines}
@@ -61,10 +67,7 @@ export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
       </button>
 
       <div className="envelope-stage">
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+        <p
           style={{
             fontFamily: 'var(--font-devanagari)',
             fontSize: '0.98rem',
@@ -73,14 +76,11 @@ export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
           }}
         >
           {WEDDING_INFO.mantra}
-        </motion.p>
+        </p>
 
-        <motion.div
-          className="envelope-box"
+        <div
+          className={`envelope-box ${isOpening ? 'envelope-box--open' : ''}`}
           onClick={handleOpen}
-          initial={{ opacity: 0, scale: 0.92, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           role="button"
           tabIndex={0}
           aria-label="Click to open invitation envelope"
@@ -95,15 +95,7 @@ export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
           <div className="envelope-back" />
 
           {/* Rising inner invitation card */}
-          <motion.div
-            className="envelope-letter"
-            animate={
-              stage === 'opening'
-                ? { y: '-48%', scale: 1.04 }
-                : { y: '0%', scale: 1 }
-            }
-            transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className={`envelope-letter ${isOpening ? 'envelope-letter--rise' : ''}`}>
             <span
               className="eyebrow"
               style={{ fontSize: '0.58rem', letterSpacing: '0.24em', marginBottom: '0.2rem' }}
@@ -127,43 +119,26 @@ export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
             >
               {WEDDING_INFO.dateRange}
             </p>
-          </motion.div>
+          </div>
 
           {/* Front envelope folds */}
           <div className="envelope-front-left" />
           <div className="envelope-front-right" />
           <div className="envelope-front-bottom" />
 
-          {/* Top hinged flap */}
-          <motion.div
-            className="envelope-flap"
-            animate={stage === 'opening' ? { rotateX: -178 } : { rotateX: 0 }}
-            transition={{ duration: 0.72, ease: [0.4, 0, 0.2, 1] }}
-            style={{ zIndex: stage === 'opening' ? 1 : 4 }}
-          />
+          {/* Top hinged 3D flap */}
+          <div className={`envelope-flap ${isOpening ? 'envelope-flap--open' : ''}`} />
 
-          {/* Gold AA wax seal */}
-          <motion.div
-            className="envelope-seal"
-            animate={
-              stage === 'opening'
-                ? { scale: 0.75, opacity: 0 }
-                : { scale: [1, 1.04, 1], opacity: 1 }
-            }
-            transition={
-              stage === 'opening'
-                ? { duration: 0.3 }
-                : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
-            }
-          >
-            <MonogramCrest size={60} light />
-          </motion.div>
-        </motion.div>
+          {/* Gold AA wax seal — dead-center wrapper immune to scale transforms */}
+          <div className="envelope-seal-anchor">
+            <div className={`envelope-seal ${isOpening ? 'envelope-seal--broken' : ''}`}>
+              <MonogramCrest size={60} light />
+            </div>
+          </div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+        <div
+          className={`envelope-caption ${isOpening ? 'envelope-caption--fade' : ''}`}
           style={{ textAlign: 'center' }}
         >
           <p
@@ -200,9 +175,9 @@ export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
             type="button"
             className="btn-luxury"
             onClick={handleOpen}
-            disabled={stage === 'opening'}
+            disabled={isOpening}
           >
-            {stage === 'opening' ? 'Opening...' : 'Open Invitation'}
+            {isOpening ? 'Opening...' : 'Open Invitation'}
           </button>
 
           <p
@@ -217,9 +192,8 @@ export default function EnvelopeIntro({ onOpenComplete, onStartMusic }) {
           >
             Soft instrumental music begins on open · Mute anytime
           </p>
-        </motion.div>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
-

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import EnvelopeIntro from './components/EnvelopeIntro';
 import MusicPlayer from './components/MusicPlayer';
 import Home from './pages/Home';
@@ -16,14 +16,12 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <Home />
 
-      <AnimatePresence>
-        {introOpen && (
-          <EnvelopeIntro
-            onOpenComplete={() => setIntroOpen(false)}
-            onStartMusic={handleStartMusic}
-          />
-        )}
-      </AnimatePresence>
+      {introOpen && (
+        <EnvelopeIntro
+          onOpenComplete={() => setIntroOpen(false)}
+          onStartMusic={handleStartMusic}
+        />
+      )}
 
       <MusicPlayer shouldPlayTrigger={musicTrigger} />
     </MotionConfig>

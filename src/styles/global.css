@@ -301,6 +301,16 @@ a {
   background:
     radial-gradient(circle at 50% 35%, #FCF9F2 0%, #F4ECDC 58%, #E7D8BD 100%);
   overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.72s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope-overlay--fading {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
 }
 
 .envelope-floral-top {
@@ -383,6 +393,16 @@ a {
   padding: 1rem;
   box-shadow: 0 10px 28px -14px rgba(89, 69, 54, 0.25);
   z-index: 2;
+  transform: translateY(0%) scale(1);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.62s,
+    box-shadow 0.95s ease 0.62s;
+  will-change: transform;
+}
+
+.envelope-letter--rise {
+  transform: translateY(-56%) scale(1.05);
+  box-shadow: 0 24px 48px -16px rgba(89, 69, 54, 0.36);
+  z-index: 5;
 }
 
 .envelope-letter::before {
@@ -431,22 +451,35 @@ a {
   height: 58%;
   transform-origin: top center;
   transform-style: preserve-3d;
+  transform: rotateX(0deg);
   z-index: 4;
   background: linear-gradient(180deg, #FBF6EC 0%, #E9D9BB 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   border-top-left-radius: 6px;
   border-top-right-radius: 6px;
   filter: drop-shadow(0 8px 14px rgba(89, 69, 54, 0.16));
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1) 0.18s,
+    z-index 0s linear 0.56s;
+  will-change: transform;
 }
 
-.envelope-seal {
+.envelope-flap--open {
+  transform: rotateX(-178deg);
+  z-index: 1;
+}
+
+.envelope-seal-anchor {
   position: absolute;
   top: 52%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 5;
-  width: 72px;
-  height: 72px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.envelope-seal {
+  width: 74px;
+  height: 74px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #E8CB83 0%, #B89450 58%, #8F6D2E 100%);
   border: 2px solid rgba(255, 245, 220, 0.65);
@@ -455,6 +488,32 @@ a {
   align-items: center;
   justify-content: center;
   color: var(--ivory-soft);
+  animation: sealPulse 2.8s ease-in-out infinite;
+  transition: transform 0.36s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.32s ease;
+}
+
+.envelope-seal--broken {
+  animation: none;
+  transform: scale(1.22);
+  opacity: 0;
+}
+
+.envelope-caption {
+  transition: opacity 0.45s ease 0.25s, transform 0.45s ease 0.25s;
+}
+
+.envelope-caption--fade {
+  opacity: 0.22;
+  transform: translateY(10px);
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
 }
 
 .envelope-skip {
